@@ -72,7 +72,7 @@ export const ModelCard = memo(function ModelCard(props: ModelCardProps) {
   const modelIconKey = props.model.icon || props.model.vendor_icon
   const isThinkingJack = /^thinkingJack\d+(?:_[a-z0-9_]+)?$/i.test(props.model.model_name)
   const modelIcon = isThinkingJack ? (
-    <img src='/logo.png' alt='' width={48} height={48} />
+    <img src='/logo-v2.png' alt='' width={48} height={48} />
   ) : modelIconKey ? getLobeIcon(modelIconKey, 28) : null
   const initial = props.model.model_name?.charAt(0).toUpperCase() || '?'
   const isUnconfiguredTaskUsage = isUnconfiguredTaskUsageModel(model)
