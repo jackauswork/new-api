@@ -70,7 +70,10 @@ export const ModelCard = memo(function ModelCard(props: ModelCardProps) {
   const groups = props.model.enable_groups || []
   const endpoints = props.model.supported_endpoint_types || []
   const modelIconKey = props.model.icon || props.model.vendor_icon
-  const modelIcon = modelIconKey ? getLobeIcon(modelIconKey, 28) : null
+  const isThinkingJack = /^thinkingJack\d+(?:_[a-z0-9_]+)?$/i.test(props.model.model_name)
+  const modelIcon = isThinkingJack ? (
+    <img src='/logo.png' alt='' width={48} height={48} />
+  ) : modelIconKey ? getLobeIcon(modelIconKey, 28) : null
   const initial = props.model.model_name?.charAt(0).toUpperCase() || '?'
   const isUnconfiguredTaskUsage = isUnconfiguredTaskUsageModel(model)
   const billingTime = useBillingTime(model.billing_expr)
@@ -274,7 +277,10 @@ export const ModelCard = memo(function ModelCard(props: ModelCardProps) {
       <CardHeader className='flex flex-row items-start gap-3'>
         <div
           aria-hidden
-          className='bg-muted/50 flex size-10 shrink-0 items-center justify-center rounded-lg'
+          className={cn(
+            'flex shrink-0 items-center justify-center rounded-lg',
+            isThinkingJack ? 'size-12' : 'bg-muted/50 size-10'
+          )}
         >
           {modelIcon || (
             <span className='text-muted-foreground text-sm font-bold'>
